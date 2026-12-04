@@ -42,6 +42,8 @@ def install_packages(selected, dm):
            '-o','Acquire::Retries=2', '-o','Acquire::https::Timeout=30','-o','Dpkg::Options::=--force-confold']
     run(*apt, '-o', 'APT::Update::Error-Mode=any', 'update')
     packages = {p for key in selected for p in PROFILES[key]['packages']}
+    if 'plasma' in selected:
+        packages.update(Path('/usr/share/indraos/plasma-packages').read_text().split())
     packages.update(['cinnamon','kdeconnect',dm])
     if dm == 'sddm':
         packages.add('sddm-theme-breeze')

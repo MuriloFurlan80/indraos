@@ -1,0 +1,4 @@
+type: viewmodule
+name: indra-rede
+interface: qtplugin
+load: libindra_rede.so

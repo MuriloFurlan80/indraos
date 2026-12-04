@@ -1,25 +1,25 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA256
 
-Date: Fri, 04 Dec 2026 01:58:46 +0000
+Date: Fri, 04 Dec 2026 23:49:22 +0000
 Label: IndraOS
 Origin: IndraOS
 MD5Sum:
- bbe864765b583e313d5e1e8bb4d51df1              866 Packages
- 2245b5160e0f2c792a240480b3160b07              599 Packages.gz
+ 3205bce46d904efed27ec2a239939319             1732 Packages
+ 3c541dd2c881801b8fbcf020adb26615              793 Packages.gz
 SHA1:
- ef25b81a299cb43d8e47bc35b6f1029b605033c3              866 Packages
- 76e434a9ed4d40451fce5c6ea3a711005820aaaf              599 Packages.gz
+ d9628fb233a5e24de801e5ef8a742305faa6cd42             1732 Packages
+ 6b4d47be268a04822c8ff4ae578c0cba28f0475f              793 Packages.gz
 SHA256:
- 2ab457030916358723ec22df0ce924c34ce9d277cff7a8af14b56a0fa85b3dff              866 Packages
- afa8747a64a0a5bdc5d23163c03800038b65253c7fe952b5d93e0e446e08d50c              599 Packages.gz
+ 0e562c77d5ee7b8e59ce25271c8a783743c0fff960f270cf8475fd31d2dc6387             1732 Packages
+ 53994599b9c2fec8a569258d5f92400a48ae6b54d36b30eeee850e9a880467f9              793 Packages.gz
 SHA512:
- 96d79e932bb321f9f632983926bcc8d6b463391a21c41eddce900db2434da92d7d06dc346348ff4ae948c25f000fea0e13da161bb7c28bfbbd49b612713c695e              866 Packages
- 66d8c1c4095630ba9c6fa290d6cd4e15b9f2716abd509a3e17e2547eb3029b558957e2e5e1cb2179a27baca89e62d90b0c71b88df1792db7beb9c681ebc1baaa              599 Packages.gz
+ 5b719d444c66ae4a8bb86b05a392c5d4e1aea206419c68d8788133496c31bc79bfdaf7b51720d68995320ccc6e558e9df191df8ec23ecb2c0c404bed4755a0b2             1732 Packages
+ bec45ff62e668f9ac13ec773e1a1ebb5e71c81e979c864b27b71f286bd4f64c0251f7f860a15a02d15c22afbd7ab95da8a158210401947b2c36cf4601657fc5a              793 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQSPT2BqEOfwQjrsv/cfCCBKRZrQfwUCaxIeVgAKCRAfCCBKRZrQ
-f4uUAP97/BopgPUyvj6T/ivsSUvPxkg4PnSKSb7q1jDZwb5a4AD+NzpaxhwNS9CF
-4nMxKJZfE/ZF9BGwZHy1V5YYdsrWhgc=
-=RC+r
+iHUEARYIAB0WIQSPT2BqEOfwQjrsv/cfCCBKRZrQfwUCaxNRgwAKCRAfCCBKRZrQ
+f3J+AP0a1OU8656TB6r1seRUWwX+h7wxG2Hzj5RQqSbSwFxNnwEA2sy5EhuQzp2c
+oGpnGYmcINFzzuR2WU9z+I6iPLX6DwM=
+=LnvS
 -----END PGP SIGNATURE-----

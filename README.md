@@ -25,3 +25,11 @@ O APT valida o InRelease usando a chave indicada em `/etc/apt/sources.list.d/ind
 A tela de localização exibe a hora atual na cidade escolhida. O módulo usa a base de fusos do sistema e inicia em São Paulo. Seu código-fonte está em `ferramentas/locale-indra/`.
 
 O Calamares prepara o GRUB usando os pacotes da própria mídia em `instalador/usr/share/indraos-installer/boot/`. A seleção UEFI de 64 bits e a seleção BIOS usam pacotes distintos. Para renovar esse conjunto, resolva as dependências para ambas as modalidades e para LUKS contra o estado do dpkg da ISO, obtenha os arquivos dos índices assinados do Debian e regenere `Packages` nessa pasta com `apt-ftparchive packages . > Packages`. No live-build, a árvore `instalador/` entra em `config/includes.chroot/`. Os ambientes adicionais continuam sendo baixados durante a instalação.
+
+## Ambientes gráficos na versão 1.0.2
+
+Os menus dos aplicativos Debian aplicam as regras de visibilidade de GNOME e Plasma. Aplicativos compartilhados como KDE Connect, Firefox e LibreOffice ficam disponíveis em ambos. O dpkg atualiza essas regras quando instala, atualiza ou remove lançadores. Os atalhos personalizados têm prioridade.
+
+O perfil Plasma inclui os painéis de rede, som, energia, monitores, Bluetooth, impressão, tela de login e bloqueio, permissões de Flatpak e firewall. A lista está em `pacote/usr/share/indraos/plasma-packages`. Em instalações anteriores com Plasma, o verificador diário completa esse conjunto uma vez por revisão da lista. O log fica em `journalctl -u indraos-atualizacoes.service`.
+
+Na ISO 1.0.2, a etapa **Rede** abre o painel de Wi-Fi antes da seleção dos ambientes. É possível avançar sem conexão para instalar o Cinnamon. Para recompilar esse módulo, execute `qmake6 rede.pro && make` em `ferramentas/rede-indra/` com os cabeçalhos da versão do Calamares e do Qt da ISO.

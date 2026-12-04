@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+[ "$(dpkg-query -W -f='${Status}' plasma-desktop 2>/dev/null || true)" = 'install ok installed' ] || exit 0
+list=/usr/share/indraos/plasma-packages
+state=/var/lib/indraos/plasma-packages
+if cmp -s "$list" "$state"; then exit 0; fi
+set -- $(cat "$list")
+missing=false
+for pkg do
+    if [ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" != 'install ok installed' ]; then
+        missing=true
+        break
+    fi
+done
+if "$missing"; then
+    apt-get update
+    apt-get -y --no-remove --no-install-recommends -o DPkg::Lock::Timeout=120 -o Dpkg::Options::=--force-confold install "$@"
+fi
+install -D -m644 "$list" "$state"

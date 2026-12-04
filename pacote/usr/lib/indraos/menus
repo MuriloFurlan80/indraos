@@ -1,0 +1,81 @@
+#!/usr/bin/python3
+"""Gera sobreposições XDG para os menus e conserva os arquivos das aplicações."""
+import os
+from pathlib import Path
+import re
+import sys
+from tempfile import NamedTemporaryFile
+
+SOURCE = Path('/usr/share/applications')
+LOCAL = Path('/usr/local/share/applications')
+CACHE = Path('/var/lib/indraos/menus')
+
+def menu_entry(name, text):
+    match = re.search(r'(?m)^\[Desktop Entry\][^\n]*\n(?:(?!^\[)[\s\S])*', text)
+    if not match:
+        return None
+    section = match.group()
+    fields = dict(line.split('=', 1) for line in section.splitlines() if '=' in line)
+    if fields.get('Type') != 'Application' or fields.get('NoDisplay') == 'true':
+        return None
+    categories = set(fields.get('Categories', '').split(';'))
+    if name.startswith(('org.kde.kdeconnect', 'org.libreoffice.', 'libreoffice-', 'firefox', 'vlc.')):
+        return None
+    if name.startswith('org.kde.') or 'KDE' in categories or name == 'systemsettings.desktop':
+        hide = 'GNOME'
+    elif name.startswith(('org.gnome.', 'gnome-')) or 'GNOME' in categories:
+        hide = 'KDE'
+    else:
+        return None
+    if 'OnlyShowIn' in fields:
+        allowed = [v for v in fields['OnlyShowIn'].split(';') if v]
+        if hide not in allowed:
+            return None
+        allowed.remove(hide)
+        line = 'OnlyShowIn=' + ';'.join(allowed) + ';' if allowed else 'NoDisplay=true'
+        if not allowed:
+            section = re.sub(r'(?m)^NoDisplay=.*\n?', '', section)
+        section = re.sub(r'(?m)^OnlyShowIn=.*$', lambda _: line, section)
+    else:
+        excluded = [v for v in fields.get('NotShowIn', '').split(';') if v]
+        if hide in excluded:
+            return None
+        line = 'NotShowIn=' + ';'.join([*excluded, hide]) + ';'
+        if 'NotShowIn' in fields:
+            section = re.sub(r'(?m)^NotShowIn=.*$', lambda _: line, section)
+        else:
+            section = section.rstrip('\n') + '\n' + line + '\n'
+    return text[:match.start()] + section + text[match.end():]
+
+def sync(clear=False):
+    LOCAL.mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    keep = set()
+    for source in ([] if clear else sorted(SOURCE.rglob('*.desktop'))):
+        if not source.is_file():
+            continue
+        name = '-'.join(source.relative_to(SOURCE).parts)
+        entry = menu_entry(name, source.read_text(encoding='utf-8',errors='surrogateescape'))
+        if entry is None:
+            continue
+        dest, link = CACHE/name, LOCAL/name
+        if os.path.lexists(link) and not (link.is_symlink() and link.readlink() == dest):
+            continue
+        payload = entry.encode('utf-8',errors='surrogateescape')
+        if not dest.exists() or dest.read_bytes() != payload:
+            with NamedTemporaryFile(dir=CACHE, delete=False) as f:
+                f.write(payload)
+                os.fchmod(f.fileno(), 0o644)
+            os.replace(f.name, dest)
+        if not link.is_symlink():
+            link.symlink_to(dest)
+        keep.add(name)
+    for dest in CACHE.glob('*.desktop'):
+        if dest.name not in keep:
+            link = LOCAL/dest.name
+            if link.is_symlink() and link.readlink() == dest:
+                link.unlink()
+            dest.unlink()
+
+if __name__ == '__main__':
+    sync('--clear' in sys.argv)
