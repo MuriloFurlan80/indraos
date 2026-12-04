@@ -14,7 +14,7 @@ assets = [
     'usr/local/lib/indraos-desktop/first-login.py',
     'usr/share/glib-2.0/schemas/99_indraos_*.gschema.override',
 ]
-installer = ['etc/calamares', 'usr/lib/calamares/modules/indra-*',
+installer = ['etc/calamares', 'usr/share/indraos-installer', 'usr/lib/calamares/modules/indra-*',
              'usr/local/lib/indraos-desktop/*.py','usr/local/lib/indraos-desktop/profiles.json']
 for destination, patterns in [('pacote', assets), ('instalador', installer)]:
     for pattern in patterns:

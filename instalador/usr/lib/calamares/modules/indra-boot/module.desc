@@ -1,0 +1,4 @@
+type: job
+name: indra-boot
+interface: python
+script: main.py

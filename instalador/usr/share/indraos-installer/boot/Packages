@@ -1,0 +1,533 @@
+Package: cryptsetup-bin
+Architecture: amd64
+Version: 2:2.8.9-1
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: cryptsetup
+Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@alioth-lists.debian.net>
+Installed-Size: 3345
+Depends: libblkid1 (>= 2.24.2), libc6 (>= 2.38), libcryptsetup12 (>= 2:2.8.9), libpopt0 (>= 1.14), libuuid1 (>= 2.16)
+Filename: ./cryptsetup-bin_2.8.9-1_amd64.deb
+Size: 600376
+MD5sum: e8a3a5ba28348bfa69fa67a0e74e20ab
+SHA1: f14191c4353e6c290dee103bec2f2d334419faee
+SHA256: db812b7c0abe0c422ac1161f7e7d386b508774fab254fdcc49ec66a48a7cb9cf
+SHA512: 467024dd5196640500a980ac998172de0c84cafab49810b710064d698455009ee8c5c29f1867aae66b531e6a2147d49cd514b7e80d3fea9039b5dccca0d04737
+Homepage: https://gitlab.com/cryptsetup/cryptsetup
+Description: disk encryption support - command line tools
+ Cryptsetup provides an interface for configuring encryption on block
+ devices (such as /home or swap partitions), using the Linux kernel
+ device mapper target dm-crypt. It features integrated Linux Unified Key
+ Setup (LUKS) support.
+ .
+ This package provides the cryptsetup, integritysetup and veritysetup
+ utilities.
+Commands: cryptsetup, integritysetup, veritysetup
+
+Package: cryptsetup-initramfs
+Architecture: all
+Version: 2:2.8.9-1
+Priority: optional
+Section: admin
+Source: cryptsetup
+Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@alioth-lists.debian.net>
+Installed-Size: 114
+Depends: busybox, cryptsetup (>= 2:2.8.9-1), initramfs-tools (>= 0.137) | linux-initramfs-tool, debconf (>= 0.5) | debconf-2.0
+Recommends: console-setup, kbd
+Conflicts: lvm2 (<< 2.03.15-1)
+Breaks: cryptsetup (<< 2:2.0.3-1), libcryptsetup12 (<< 2:2.7.2-1)
+Replaces: cryptsetup (<< 2:2.0.3-1)
+Filename: ./cryptsetup-initramfs_2.8.9-1_all.deb
+Size: 32348
+MD5sum: 4ff98e3a132abe3b76e62a124bf35642
+SHA1: 273003da16d3e842f69ce47ebff886a7dc48a3f1
+SHA256: 2cb4129038f425538bf74f0f4d3e9925b3c1e2e1d27c53877a03fc9de2a1975b
+SHA512: 637bb47aabae4381cf7eeca6615f1739f700d7e16e8ede383ce3e50537c75dac0781d648557491f36fdc949e50912801c0b38941a99d18a5a68a75950befac3d
+Homepage: https://gitlab.com/cryptsetup/cryptsetup
+Description: disk encryption support - initramfs integration
+ Cryptsetup provides an interface for configuring encryption on block
+ devices (such as /home or swap partitions), using the Linux kernel
+ device mapper target dm-crypt. It features integrated Linux Unified Key
+ Setup (LUKS) support.
+ .
+ This package provides initramfs integration for cryptsetup.
+
+Package: cryptsetup
+Architecture: amd64
+Version: 2:2.8.9-1
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@alioth-lists.debian.net>
+Installed-Size: 476
+Depends: cryptsetup-bin (>= 2:2.7.2-1), dmsetup, debconf (>= 0.5) | debconf-2.0, libc6 (>= 2.38)
+Suggests: cryptsetup-initramfs, dosfstools, keyutils, liblocale-gettext-perl
+Conflicts: cryptsetup-nuke-password (<< 5~)
+Filename: ./cryptsetup_2.8.9-1_amd64.deb
+Size: 238408
+MD5sum: b081d5da8f1471da904a839960e87631
+SHA1: c720123b461c000d7a004a2c84416c84197fcb97
+SHA256: 8e649824f36ce2369a1cf28792c7042399b35e4587874c983abe15c91679ae89
+SHA512: 8f9899c94d39e293dc55f54f87bb8708d0093e537265a9dfecad0f3edad39cf3e7ca804c36dedb250ccce63977cd3bddcc41817ba6c1e050b381ade42070c881
+Homepage: https://gitlab.com/cryptsetup/cryptsetup
+Description: disk encryption support - startup scripts
+ Cryptsetup provides an interface for configuring encryption on block
+ devices (such as /home or swap partitions), using the Linux kernel
+ device mapper target dm-crypt. It features integrated Linux Unified Key
+ Setup (LUKS) support.
+ .
+ Cryptsetup is backwards compatible with the on-disk format of cryptoloop,
+ but also supports more secure formats. This package includes support for
+ automatically configuring encrypted devices at boot time via the config
+ file /etc/crypttab. Additional features are cryptoroot support through
+ initramfs-tools and several supported ways to read a passphrase or key.
+ .
+ This package provides the cryptdisks_start and _stop wrappers, as well as
+ luksformat.
+Commands: cryptdisks_start, cryptdisks_stop, luksformat
+
+Package: efibootmgr
+Architecture: amd64
+Version: 18-4.1
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Maintainer: Debian UEFI Maintainers <debian-efi@lists.debian.org>
+Installed-Size: 94
+Depends: libc6 (>= 2.38), libefiboot1t64 (>= 39), libefivar1t64 (>= 39), libpopt0 (>= 1.14)
+Filename: ./efibootmgr_18-4.1_amd64.deb
+Size: 30632
+MD5sum: add371a7c4bb4b8cb964ba0df7395753
+SHA1: c308490edd26961b4f4ecce262d6225a40951ec2
+SHA256: 6baa563ca2cc028920a1a427f88245ffbd0ca459c67d5b6fc999920e8bb533a0
+SHA512: a85778225daeb39295b51a5366349d58d0e01f8a6463e238baa43eb6b966d81f6567c546628e28454b32773c43294661ec1fe77d9cd7cf4998fc68f2bcbaacaa
+Homepage: https://github.com/rhboot/efibootmgr
+Description: Interact with the EFI Boot Manager
+ This is a Linux user-space application to modify the Intel Extensible
+ Firmware Interface (EFI) Boot Manager configuration. This application can
+ create and destroy boot entries, change the boot order, change the next
+ running boot option, and more.
+ .
+ Additional information about (U)EFI can be found at http://www.uefi.org/.
+ .
+ Note: efibootmgr requires that the kernel module efivars be loaded prior
+ to use. 'modprobe efivars' should do the trick if it does not
+ automatically load.
+
+Package: grub-common
+Architecture: amd64
+Version: 2.14-5
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 12
+Depends: grub2-common (= 2.14-5)
+Filename: ./grub-common_2.14-5_amd64.deb
+Size: 2360
+MD5sum: 7e0fc74bf93dd4071ef8b1dfae29f027
+SHA1: a1949ae4c6bc72efc666fb19efc916bccd47375f
+SHA256: 00c71312444d343c77e5856cd737b91b676d1c3d8f3ec8c3819c46ded5d615ca
+SHA512: 8a47da1b50fbb716085303f2cd64d21b390a3aa57c004d75f133020cf7a4c270c1d3f0ace26f1f2ef1e2c8412dbec0a3144fcd7f8899f4fdca973f0287b363a6
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader, version 2 (dummy package)
+ This is a dummy transitional package that depends on grub2-common.
+ It can be safely removed.
+
+Package: grub-efi-amd64-bin
+Architecture: amd64
+Version: 2.14-5
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 3989
+Depends: grub2-common (= 2.14-5), grub-efi-amd64-unsigned
+Recommends: grub-efi-amd64-signed, efibootmgr
+Breaks: grub-efi-amd64-signed (<< 1+2.12~rc1)
+Replaces: grub2 (<< 2.14-5)
+Filename: ./grub-efi-amd64-bin_2.14-5_amd64.deb
+Size: 1283084
+MD5sum: 1e795455e61433bf5ef4e4b81c5f73a2
+SHA1: 30720b9a2b615833733875f7105b92b60c23e370
+SHA256: ac5f1f92baaa91d2559cd429e6d6553a02c7fbbe2ad2604a823a1d0ab0192c4e
+SHA512: 877bce9ca67710a1c8e0d48c602a54b8daa24b0436101e1b059a6028611bc65e4a56edefa4c20c0b90b4c17aebe38cc045cbd028831aed7dc9ef1ab3a5231100
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader, version 2 (EFI-AMD64 modules)
+ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
+ cleaner design than its predecessors, and provides the following new features:
+ .
+  - Scripting in grub.cfg using BASH-like syntax.
+  - Support for modern partition maps such as GPT.
+  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
+    add-ons can plug in their own script rules and trigger updates by invoking
+    update-grub.
+ .
+ This package contains GRUB modules that have been built for use with the
+ EFI-AMD64 architecture, as used by Intel Macs (unless a BIOS interface has
+ been activated).  It can be installed in parallel with other flavours, but
+ will not automatically install GRUB as the active boot loader nor
+ automatically update grub.cfg on upgrade unless grub-efi-amd64 is also
+ installed.
+Efi-Vendor: debian
+
+Package: grub-efi-amd64-signed
+Architecture: amd64
+Version: 1+2.14+5
+Built-Using: grub2 (= 2.14-5)
+Priority: optional
+Protected: yes
+Section: admin
+Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 9940
+Depends: grub2-common (= 2.14-5)
+Recommends: shim-signed
+Filename: ./grub-efi-amd64-signed_1+2.14+5_amd64.deb
+Size: 1414068
+MD5sum: 4cb7dfdf7434f94d562eda3803e2e7f5
+SHA1: 4306eaa3314510e6a3e81ce3a946c9d1a79180b2
+SHA256: 40d13a546543542b3aee546984fffd7fee3a6543163b2a7c89def72db6d39799
+SHA512: 37e223168e2405d975393106929407e6d5c2b49db8092159151e53885e405902795cd400d889de3fa14ae9ee304c7d263b2d232a264591f11a70f52ad93123ae
+Description: GRand Unified Bootloader, version 2 (amd64 UEFI signed by Debian)
+ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
+ cleaner design than its predecessors, and provides the following new features:
+ .
+  - Scripting in grub.cfg using BASH-like syntax.
+  - Support for modern partition maps such as GPT.
+  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
+    add-ons can plug in their own script rules and trigger updates by invoking
+    update-grub.
+ .
+ This package contains the binaries signed by the Debian UEFI CA to be used by
+ shim-signed.
+
+Package: grub-efi-amd64-unsigned
+Architecture: amd64
+Version: 2.14-5
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 9935
+Depends: grub2-common (= 2.14-5)
+Breaks: grub-efi-amd64-bin (<< 2.12-3~)
+Replaces: grub-efi-amd64-bin (<< 2.12-3~)
+Filename: ./grub-efi-amd64-unsigned_2.14-5_amd64.deb
+Size: 1412224
+MD5sum: 44d2b2147aaed124c96e6d2f8b921847
+SHA1: 3ff73e02dfe6da6c5807e3b0124ba1e96b33dd54
+SHA256: fc68fc889d6c0447842791bbaae9fe022b725b27e9e2163c61651c10a6e416c9
+SHA512: 6f606a728c7cd2aed30d0c715d74c7bed3957e609c3d0771358be88f1d713878f50597f2f0564b26caaae78b559912733139563ac11d5a706cf591d8ca319981
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader, version 2 (EFI-AMD64 images)
+ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
+ cleaner design than its predecessors, and provides the following new features:
+ .
+  - Scripting in grub.cfg using BASH-like syntax.
+  - Support for modern partition maps such as GPT.
+  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
+    add-ons can plug in their own script rules and trigger updates by invoking
+    update-grub.
+ .
+ This package contains GRUB images that have been built for use with the
+ EFI-AMD64 architecture, as used by Intel Macs (unless a BIOS interface has
+ been activated).  It can be installed in parallel with other flavours, but
+ will not automatically install GRUB as the active boot loader nor
+ automatically update grub.cfg on upgrade unless grub-efi-amd64 is also
+ installed.
+Efi-Vendor: debian
+
+Package: grub-efi-amd64
+Architecture: amd64
+Version: 2.14-5
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 142
+Depends: debconf (>= 0.5) | debconf-2.0, grub-efi-amd64-bin (= 2.14-5), grub2-common (= 2.14-5), ucf
+Conflicts: elilo, grub, grub-coreboot, grub-efi-ia32, grub-ieee1275, grub-legacy, grub-pc, grub-xen
+Replaces: grub, grub-coreboot, grub-efi-ia32, grub-ieee1275, grub-legacy, grub-pc, grub2 (<< 2.14-5)
+Filename: ./grub-efi-amd64_2.14-5_amd64.deb
+Size: 42848
+MD5sum: e31a79b8c67426645e8f8f9b9cca886f
+SHA1: 56654a57d7397b07a474ba7b349ad88f76bcd5dd
+SHA256: 4452496b1e2a4f7e7119e4105f5d4e508fa72d4b9c64f41c47a6a95449267ca6
+SHA512: dfb61044a301f950258170cd8c7643a52d0abefb6494206bcd52cc95d524d721215faa073c22ebb66657714e617577dbef84e27a07aa95242d58752916ec25f5
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader, version 2 (EFI-AMD64 version)
+ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
+ cleaner design than its predecessors, and provides the following new features:
+ .
+  - Scripting in grub.cfg using BASH-like syntax.
+  - Support for modern partition maps such as GPT.
+  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
+    add-ons can plug in their own script rules and trigger updates by invoking
+    update-grub.
+ .
+ This is a dependency package for a version of GRUB that has been built for
+ use with the EFI-AMD64 architecture, as used by Intel Macs (unless a BIOS
+ interface has been activated).  Installing this package indicates that this
+ version of GRUB should be the active boot loader.
+
+Package: grub-pc-bin
+Architecture: amd64
+Version: 2.14-5
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 3783
+Depends: libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.197), grub2-common (= 2.14-5)
+Suggests: desktop-base
+Replaces: grub2 (<< 2.14-5)
+Filename: ./grub-pc-bin_2.14-5_amd64.deb
+Size: 1237436
+MD5sum: b6e32b89cdc52f6aabbb546c8ef7db23
+SHA1: c7e5f90f674153ccde9753a4cd6099b1b2916794
+SHA256: 9a51483083e2d434c3cfc70e9d8dee540669df30aa4c5ef7b44b435047dccd8d
+SHA512: c0eed9a79d43e2b731d7eaddce19fefbf301fb843a8ff6c3a3f76529ae62d338dc4b12bbada4927856f85cd794450b848bf20c63628122d7b84168b216aa90ab
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader, version 2 (PC/BIOS modules)
+ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
+ cleaner design than its predecessors, and provides the following new features:
+ .
+  - Scripting in grub.cfg using BASH-like syntax.
+  - Support for modern partition maps such as GPT.
+  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
+    add-ons can plug in their own script rules and trigger updates by invoking
+    update-grub.
+  - VESA-based graphical mode with background image support and complete 24-bit
+    color set.
+  - Support for extended charsets.  Users can write UTF-8 text to their menu
+    entries.
+ .
+ This package contains GRUB modules that have been built for use with the
+ traditional PC/BIOS architecture.  It can be installed in parallel with
+ other flavours, but will not automatically install GRUB as the active boot
+ loader nor automatically update grub.cfg on upgrade unless grub-pc is also
+ installed.
+
+Package: grub-pc
+Architecture: amd64
+Version: 2.14-5
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 479
+Depends: debconf (>= 0.5) | debconf-2.0, grub2-common (= 2.14-5), grub-pc-bin (= 2.14-5), ucf
+Conflicts: grub-coreboot, grub-efi-amd64, grub-efi-ia32, grub-ieee1275, grub-xen
+Breaks: grub-legacy (<< 0.97-84~)
+Replaces: grub, grub-coreboot, grub-efi-amd64, grub-efi-ia32, grub-ieee1275, grub-legacy, grub2 (<< 2.14-5)
+Filename: ./grub-pc_2.14-5_amd64.deb
+Size: 124092
+MD5sum: ca8fa9b2bc6d925424b694a3079599a9
+SHA1: 3d1563aec7c5b9d6b4e8f7309a89e4a03d0c206f
+SHA256: fdd66dd7e375b361a965bb3ec7dd148ea1d9c8d2b948e37324ef10ac0f482960
+SHA512: 38ed94111ac9d9b4d704406b675f4a0af136e6a85c0ef5af912bd526c8d275eb19fcd66793f8ec3e5e0aecab9fc030b2f229e20500b6313d8c6b265453195879
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader, version 2 (PC/BIOS version)
+ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
+ cleaner design than its predecessors, and provides the following new features:
+ .
+  - Scripting in grub.cfg using BASH-like syntax.
+  - Support for modern partition maps such as GPT.
+  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
+    add-ons can plug in their own script rules and trigger updates by invoking
+    update-grub.
+  - VESA-based graphical mode with background image support and complete 24-bit
+    color set.
+  - Support for extended charsets.  Users can write UTF-8 text to their menu
+    entries.
+ .
+ This is a dependency package for a version of GRUB that has been built for
+ use with the traditional PC/BIOS architecture.  Installing this package
+ indicates that this version of GRUB should be the active boot loader.
+
+Package: grub2-common
+Architecture: amd64
+Version: 2.14-5
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 22560
+Provides: grub-common (= 2.14-5)
+Depends: libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.197), libefiboot1t64 (>= 39), libefivar1t64 (>= 39), libfreetype6 (>= 2.2.1), libfuse3-4 (>= 3.17.2), liblzma5 (>= 5.1.1alpha+20120614), gettext-base
+Recommends: os-prober
+Suggests: multiboot-doc, grub-emu, mtools, xorriso, desktop-base, console-setup
+Breaks: grub-common (<< 2.14~), grub-legacy (<< 0.97-83~)
+Replaces: grub, grub-common, grub-legacy
+Filename: ./grub2-common_2.14-5_amd64.deb
+Size: 3588012
+MD5sum: bbe9b98c8f26222bd5567a1a6b0fc71f
+SHA1: 18b0da07085c4498301df07e109a7df120d862bf
+SHA256: b29ff4f0c3ad72e2c7fe8718b39748c7c674b84e82df3e538d634c3c40c62406
+SHA512: a409f07f9e9c48cf55262d09d902f8c8639e00fb270021542a6e5f56095bac349aed7008162a418cef4a3e775966983adc937bce2fbf992ec376bd053e1a773f
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader (common files for version 2)
+ This package contains common files shared by the distinct flavours of GRUB.
+ The files in this package are specific to GRUB 2, and would break GRUB
+ Legacy if installed on the same system.
+
+Package: libcryptsetup12
+Architecture: amd64
+Version: 2:2.8.9-1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: cryptsetup
+Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@alioth-lists.debian.net>
+Installed-Size: 715
+Depends: libblkid1 (>= 2.24.2), libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.197), libjson-c5 (>= 0.15), libssl3t64 (>= 3.2.0), libuuid1 (>= 2.16)
+Filename: ./libcryptsetup12_2.8.9-1_amd64.deb
+Size: 277284
+MD5sum: bdc2af3c4961f6eea3762191ac0a9b70
+SHA1: 1492cc921bf732ab95252593f485e7c5beb37a08
+SHA256: 0f2eb717f7e1ed84dfc50bd6228fd40aaf8f01f3aa50c893935ba520273049e7
+SHA512: 941feebad30aacb39703704b1bd543c7af6425cd5189a9967077a64dee254f3d81e05307286795fb952212f193f7505b35d254c88261e00d9680269b9fb9bdd5
+Homepage: https://gitlab.com/cryptsetup/cryptsetup
+Description: disk encryption support - shared library
+ Cryptsetup provides an interface for configuring encryption on block
+ devices (such as /home or swap partitions), using the Linux kernel
+ device mapper target dm-crypt. It features integrated Linux Unified Key
+ Setup (LUKS) support.
+ .
+ This package provides the libcryptsetup shared library.
+
+Package: mokutil
+Architecture: amd64
+Version: 0.7.2-2
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Maintainer: Debian UEFI Maintainers <debian-efi@lists.debian.org>
+Installed-Size: 79
+Depends: libc6 (>= 2.34), libcrypt1 (>= 1:4.1.0), libefivar1t64 (>= 39), libkeyutils1 (>= 1.5.9), libssl3t64 (>= 3.0.0)
+Filename: ./mokutil_0.7.2-2_amd64.deb
+Size: 27024
+MD5sum: 31f706b2face2a84ed6fde1542cba897
+SHA1: 82986314c70e7be1e3d62e82c4ff57d3964d2201
+SHA256: abc7dd7018294d36eb7de37d2828a266e9916bf4ed1e37c2c4bd97a10497aa6c
+SHA512: 35885fbb17fef8d6a1c439c4a87d15cbdfbac2c5235b1fc121dc931394020b963b9441f0378eef0755ff75b9d3cf5ebe3ca1c8dbd3685d807049f66742e4a8e5
+Description: tools for manipulating machine owner keys
+ This program provides the means to enroll and erase the machine owner
+ keys (MOK) stored in the database of shim.
+
+Package: shim-helpers-amd64-signed
+Architecture: amd64
+Version: 1+16.1+2
+Built-Using: shim (= 16.1-2)
+Priority: optional
+Section: admin
+Maintainer: Debian EFI team <debian-efi@lists.debian.org>
+Installed-Size: 1035
+Depends: shim-unsigned (>= 16.1-2)
+Conflicts: shim (<< 15+1533136590.3beb971-3~)
+Breaks: shim-signed (<< 1.29)
+Replaces: shim (<< 15+1533136590.3beb971-3~), shim-signed (<< 1.29)
+Filename: ./shim-helpers-amd64-signed_1+16.1+2_amd64.deb
+Size: 304664
+MD5sum: ec6362d06c4520c236bfc42478cf63e3
+SHA1: 114c51efcf48c1134c8401e880725b6d362fe801
+SHA256: 6a6d340710ffc067198af33785d1e04836b2cc0d259ec4b080a06604d333a8cb
+SHA512: 354d703335a3b02184b8919ddab0270446c10444d61000981bb54b8c46998c533ac126a2d87e46f2288f3083af5b759aadae1f04fa425bd743c6af69efbcf3ce
+Description: boot loader to chain-load signed boot loaders (signed by Debian)
+ This package provides a minimalist boot loader which allows verifying
+ signatures of other UEFI binaries against either the Secure Boot DB/DBX or
+ against a built-in signature database.  Its purpose is to allow a small,
+ infrequently-changing binary to be signed by the UEFI CA, while allowing
+ an OS distributor to revision their main bootloader independently of the CA.
+ .
+ This package contains the MOK manager and fall-back manager signed by the
+ Debian UEFI CA to be used by shim-signed.
+
+Package: shim-signed-common
+Architecture: all
+Version: 1.51+16.1-2
+Multi-Arch: foreign
+Priority: optional
+Section: utils
+Source: shim-signed (1.51)
+Maintainer: Debian EFI Team <debian-efi@lists.debian.org>
+Installed-Size: 54
+Depends: debconf (>= 0.5) | debconf-2.0, mokutil, openssl, kmod
+Breaks: shim-signed (<< 1.32+15+1533136590.3beb971-5)
+Replaces: shim-signed (<< 1.32+15+1533136590.3beb971-5)
+Filename: ./shim-signed-common_1.51+16.1-2_all.deb
+Size: 14388
+MD5sum: 47833612fc4ebf7e16f1d3b8d125255e
+SHA1: 6d4d41c39a94e84abc2ba2e24378456763491139
+SHA256: 3d99375551550835b943b5c85b44ddd41297e0c12be2016b942f770951fc4de8
+SHA512: a43cc7135affa53436fd59cf2e33da9a5e833fa59b5ccf96a9ed41f131f2e59c92dace14d6d7e863b95c1cf2adf12aa929e5d45fe0f0a75b8e113ca1ad7fed6a
+Description: Secure Boot chain-loading bootloader (common helper scripts)
+ This package provides a minimalist boot loader which allows verifying
+ signatures of other UEFI binaries against either the Secure Boot DB/DBX or
+ against a built-in signature database.  Its purpose is to allow a small,
+ infrequently-changing binary to be signed by the UEFI CA, while allowing
+ an OS distributor to revision their main bootloader independently of the CA.
+ .
+ This package contains common helper scripts for all versions of the
+ shim-signed package.
+
+Package: shim-signed
+Architecture: amd64
+Version: 1.51+16.1-2
+Built-Using: shim (= 16.1-2)
+Multi-Arch: same
+Priority: optional
+Section: utils
+Source: shim-signed (1.51)
+Maintainer: Debian EFI Team <debian-efi@lists.debian.org>
+Installed-Size: 1093
+Pre-Depends: debconf
+Depends: debconf (>= 0.5) | debconf-2.0, mokutil, shim-signed-common (>= 1.51), grub-efi-amd64-bin | systemd-boot, shim-helpers-amd64-signed (>= 1+16.1+2), grub2-common (>= 2.06-6) | systemd-boot
+Filename: ./shim-signed_1.51+16.1-2_amd64.deb
+Size: 347788
+MD5sum: 7f8d30c09b34d8ede898cdde696f2908
+SHA1: 41c37e9daf9c9166ad3c98db4943f35b16e7ef77
+SHA256: 993868c31cca3eab054a0c51c124a4a8b3904f49fb002feb4b09cb9415200e74
+SHA512: 1c188d67a63815fa0538a5e928a42b3d73a54185ac63fd6200b637e93545be714e32a2d7e808b3932581047fbe5f5be1d7bec69eedc06c651ebbb67cca5651d6
+Description: Secure Boot chain-loading bootloader (Microsoft-signed binary)
+ This package provides a minimalist boot loader which allows verifying
+ signatures of other UEFI binaries against either the Secure Boot DB/DBX or
+ against a built-in signature database.  Its purpose is to allow a small,
+ infrequently-changing binary to be signed by the UEFI CA, while allowing
+ an OS distributor to revision their main bootloader independently of the CA.
+ .
+ This package contains the version of the bootloader binary signed by the
+ Microsoft UEFI CA(s).
+
+Package: shim-unsigned
+Architecture: amd64
+Version: 16.1-2
+Multi-Arch: same
+Priority: optional
+Section: admin
+Source: shim
+Maintainer: Debian EFI team <debian-efi@lists.debian.org>
+Installed-Size: 2093
+Conflicts: shim (<< 15+1533136590.3beb971-3~)
+Replaces: shim (<< 15+1533136590.3beb971-3~)
+Filename: ./shim-unsigned_16.1-2_amd64.deb
+Size: 455696
+MD5sum: 6a23dea39152be8c8c79a0a5d97865f6
+SHA1: 9518d6a7dbce78c2fd1f838d3306bfafa75c0098
+SHA256: 65ee29801e47cd8dccdc73e4eb785271450862a2141842490f79ae3bd1ba5e4d
+SHA512: 126c95e3227e252a26a67c951b3a4bc8a2a700cc89cb7e4b687405a69bbf81577c671abe41e9c3eb33d02eb6657071208780ff812456400770cc5022b104c4ad
+Description: boot loader to chain-load signed boot loaders under Secure Boot
+ This package provides a minimalist boot loader which allows verifying
+ signatures of other UEFI binaries against either the Secure Boot DB/DBX or
+ against a built-in signature database.  Its purpose is to allow a small,
+ infrequently-changing binary to be signed by the UEFI CA, while allowing
+ an OS distributor to revision their main bootloader independently of the CA.
+

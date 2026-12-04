@@ -19,3 +19,9 @@ O pacote mantém os padrões do Cinnamon, a integração com Flatpak, a identida
 ## Assinatura do canal
 
 O APT valida o InRelease usando a chave indicada em `/etc/apt/sources.list.d/indraos.sources`. A impressão digital da primeira chave é `8F4F 606A 10E7 F042 3AEC BFF7 1F08 204A 459A D07F`.
+
+## Instalador da ISO 1.0.1 rev. 2
+
+A tela de localização exibe a hora atual na cidade escolhida. O módulo usa a base de fusos do sistema e inicia em São Paulo. Seu código-fonte está em `ferramentas/locale-indra/`.
+
+O Calamares prepara o GRUB usando os pacotes da própria mídia em `instalador/usr/share/indraos-installer/boot/`. A seleção UEFI de 64 bits e a seleção BIOS usam pacotes distintos. Para renovar esse conjunto, resolva as dependências para ambas as modalidades e para LUKS contra o estado do dpkg da ISO, obtenha os arquivos dos índices assinados do Debian e regenere `Packages` nessa pasta com `apt-ftparchive packages . > Packages`. No live-build, a árvore `instalador/` entra em `config/includes.chroot/`. Os ambientes adicionais continuam sendo baixados durante a instalação.

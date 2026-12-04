@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C
+mode=$1
+encrypted=${2:-}
+case "$mode" in
+    efi) set -- grub-efi-amd64 grub-efi-amd64-signed shim-signed efibootmgr ;;
+    bios) set -- grub-pc ;;
+    *) exit 2 ;;
+esac
+if [ "$encrypted" = luks ]; then
+    install -d /etc/initramfs-tools/conf.d
+    printf 'UMASK=0077\n' > /etc/initramfs-tools/conf.d/initramfs-permissions
+    set -- "$@" cryptsetup-initramfs cryptsetup keyutils
+fi
+state=$(mktemp -d /var/tmp/indraos-grub.XXXXXX)
+trap 'rm -r -- "$state"' EXIT
+chmod 755 "$state"
+mkdir -p "$state/lists/partial" /boot/grub
+printf 'deb [trusted=yes] file:/usr/share/indraos-installer/boot ./\n' > "$state/media.list"
+apt_media() {
+    apt-get -o "Dir::Etc::sourcelist=$state/media.list" -o Dir::Etc::sourceparts=- \
+        -o "Dir::State::lists=$state/lists" -o Dir::Cache::pkgcache= \
+        -o Dir::Cache::srcpkgcache= -o Acquire::Languages=none "$@"
+}
+apt_media -o APT::Update::Error-Mode=any update
+apt_media -y --no-install-recommends --no-remove install "$@"
+test -s /etc/default/grub
+sed -i 's/^#GRUB_DISABLE_OS_PROBER=false$/GRUB_DISABLE_OS_PROBER=false/' /etc/default/grub

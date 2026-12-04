@@ -1,0 +1,4 @@
+type: viewmodule
+name: indra-locale
+interface: qtplugin
+load: libcalamares_viewmodule_indra_locale.so
