@@ -1,0 +1,16 @@
+Package: indraos-sistema
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: misc
+Maintainer: Projeto IndraOS <murilofurlan80@users.noreply.github.com>
+Depends: apt, ca-certificates, cinnamon, kdeconnect, gnome-software, gnome-software-plugin-flatpak, flatpak, gnome-calendar, gnome-calculator, nemo-fileroller, papers, pluma, gthumb
+Filename: pool/indraos-sistema_1.0.1_all.deb
+Size: 7688052
+MD5sum: 195f56a8d71a3975fe036612aa0bff80
+SHA1: d15f187ac53c8c4392f187bf11c068261df6060e
+SHA256: e7787acd92a41d271795f1735a8f8b889d6a84f4b5fbe9dd953dd71482b91baa
+SHA512: ba1f88e99acdf53c4cefe8388253b93041b194d8841073df4ba5dbc22672bfcc389c03f4847c279007b75c9f4149c93272cdb83313e4fe66ed2f53ae46411de3
+Description: Integração do desktop e canal oficial de atualizações do IndraOS
+ Inclui a identidade visual, os padrões de aplicativos e a configuração do APT.
+

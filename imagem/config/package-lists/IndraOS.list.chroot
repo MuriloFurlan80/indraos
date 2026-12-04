@@ -1,0 +1,29 @@
+# Ambientes e Interface
+ cinnamon lightdm slick-greeter lightdm-settings
+
+# Produtividade
+firefox-esr libreoffice papers pluma
+
+# Multimídia
+vlc gthumb 
+
+# Jogos e Vídeo
+ gamemode mesa-utils vulkan-tools
+
+# Suporte a Hardware (Controles)
+steam-devices joystick jstest-gtk  bluez blueman cups system-config-printer
+
+# Utilitários Básicos
+file-roller nemo-fileroller p7zip-full gparted htop curl wget git sudo network-manager bash-completion nano flatpak
+
+# Instalador Offline
+calamares calamares-settings-debian
+
+# Loja de aplicativos com suporte a Flatpak
+gnome-software gnome-software-plugin-flatpak
+
+# Integração com celulares
+kdeconnect
+
+# Aplicativos usados pelos atalhos e pelo calendário do Cinnamon
+gnome-calculator gnome-calendar

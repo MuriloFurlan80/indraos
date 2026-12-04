@@ -1,0 +1,10 @@
+[Unit]
+Description=Instalar atualizações do IndraOS
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/run/live/medium
+ConditionPathExists=!/run/initramfs/live
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/indraos/atualizar

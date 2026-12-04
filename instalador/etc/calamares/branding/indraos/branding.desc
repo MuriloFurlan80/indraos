@@ -1,0 +1,26 @@
+componentName: indraos
+
+welcomeStyleCalamares: false
+
+strings:
+  productName: "IndraOS"
+  shortProductName: "IndraOS"
+  version: "1.0"
+  shortVersion: "1.0"
+  versionedName: "IndraOS 1.0"
+  shortVersionedName: "IndraOS"
+  bootloaderEntryName: "IndraOS"
+
+images:
+  productIcon: "logo.png"
+  productLogo: "logo.png"
+  productWelcome: "logo.png"
+
+style:
+  sidebarBackground: "#202020"
+  sidebarText: "#FFFFFF"
+  sidebarTextSelect: "#FFFFFF"
+  sidebarTextHighlight: "#303030"
+
+slideshow: "show.qml"
+slideshowAPI: 2

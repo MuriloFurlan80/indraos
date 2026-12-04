@@ -1,0 +1,10 @@
+{
+  "cinnamon": {"name":"Cinnamon","packages":[],"sessions":["cinnamon"]},
+  "gnome": {"name":"GNOME","packages":["gnome-session","gnome-shell","gnome-control-center","nautilus"],"sessions":["gnome"]},
+  "xfce": {"name":"Xfce","packages":["xfce4","xfce4-whiskermenu-plugin"],"sessions":["xfce"]},
+  "flashback": {"name":"GNOME Flashback","packages":["gnome-session-flashback","metacity","nautilus"],"sessions":["gnome-flashback-metacity","gnome-flashback"]},
+  "plasma": {"name":"KDE Plasma","packages":["plasma-desktop","plasma-workspace","kwin-wayland","dolphin","systemsettings"],"sessions":["plasma","plasmawayland","plasmax11"]},
+  "mate": {"name":"MATE","packages":["mate-desktop-environment-core"],"sessions":["mate"]},
+  "lxde": {"name":"LXDE","packages":["lxde-core","openbox"],"sessions":["LXDE","lxde"]},
+  "lxqt": {"name":"LXQt","packages":["lxqt-core","openbox"],"sessions":["lxqt","lxqt-x11"]}
+}

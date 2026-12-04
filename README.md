@@ -1,2 +1,21 @@
-# indraos
-Minha distro baseada em Debian13. 
+# IndraOS
+
+Este repositório distribui as atualizações do IndraOS e guarda a configuração do seletor de ambientes do instalador. A ISO com o canal integrado instala o pacote `indraos-sistema`, a chave pública e o timer diário do systemd. Com acesso à internet, os sistemas instalados verificam o índice e instalam novas versões. As atualizações também aparecem no fluxo normal do APT.
+
+## Na máquina instalada
+
+Para conferir a versão instalada e a candidata, execute `apt-cache policy indraos-sistema`. Para verificar imediatamente, execute `sudo systemctl start indraos-atualizacoes.service`. Consulte o resultado com `journalctl -u indraos-atualizacoes.service` e o próximo horário com `systemctl list-timers indraos-atualizacoes.timer`.
+
+## Publicar a próxima versão
+
+1. Atualize os arquivos em `pacote/`. Para importar novamente os padrões mantidos no live-build e o seletor do Calamares, use `python3 ferramentas/importar.py /caminho/para/IndraOS`. Revise exclusões e acrescente novos caminhos à lista de importação quando necessário.
+2. Incremente o campo `Version` de `pacote/DEBIAN/control`. Os aplicativos essenciais ficam no campo `Depends`. Ao acrescentar configurações em `/etc`, revise `pacote/DEBIAN/conffiles`.
+3. Execute `GNUPGHOME=/caminho/privado/da/chave ferramentas/gerar-canal.sh` em um sistema com dpkg, apt-utils, gzip e GnuPG. Guarde uma cópia protegida da chave privada e do certificado de revogação fora do repositório.
+4. Teste o pacote, revise o diff, faça o commit dos fontes e do diretório `apt/` e publique na branch `main`. O commit disponibiliza o índice e o pacote juntos. Cada versão tem seu próprio arquivo em `apt/pool/`.
+5. Para uma nova ISO, substitua a versão anterior de `indraos-sistema` em `config/packages.chroot/` pelo novo pacote. Atualizações do instalador em `instalador/` entram na imagem por `config/includes.chroot/`. As listas de aplicativos usadas na imagem estão em `imagem/config/package-lists/`.
+
+O pacote mantém os padrões do Cinnamon, a integração com Flatpak, a identidade visual e dependências como KDE Connect. O instalador é executado a partir da ISO. Mudanças de kernel, migrações de configuração e remoções de aplicativos precisam de pacotes ou scripts de atualização próprios para alcançar instalações existentes.
+
+## Assinatura do canal
+
+O APT valida o InRelease usando a chave indicada em `/etc/apt/sources.list.d/indraos.sources`. A impressão digital da primeira chave é `8F4F 606A 10E7 F042 3AEC BFF7 1F08 204A 459A D07F`.

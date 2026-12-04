@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+export DEBIAN_FRONTEND=noninteractive
+apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/indraos.sources \
+    -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=false \
+    -o APT::Update::Error-Mode=any update
+exec apt-get -y --only-upgrade --no-remove -o DPkg::Lock::Timeout=120 \
+    -o Dpkg::Options::=--force-confold install indraos-sistema

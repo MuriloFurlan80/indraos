@@ -1,0 +1,11 @@
+[Unit]
+Description=Verificar atualizações do IndraOS diariamente
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=45min
+Persistent=true
+Unit=indraos-atualizacoes.service
+
+[Install]
+WantedBy=timers.target

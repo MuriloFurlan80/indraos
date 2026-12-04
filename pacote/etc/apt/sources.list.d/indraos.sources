@@ -1,0 +1,4 @@
+Types: deb
+URIs: https://raw.githubusercontent.com/murilofurlan80/indraos/main/apt/
+Suites: ./
+Signed-By: /usr/share/keyrings/indraos-archive.gpg

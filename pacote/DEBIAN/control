@@ -1,0 +1,9 @@
+Package: indraos-sistema
+Version: 1.0.1
+Architecture: all
+Section: misc
+Priority: optional
+Maintainer: Projeto IndraOS <murilofurlan80@users.noreply.github.com>
+Depends: apt, ca-certificates, cinnamon, kdeconnect, gnome-software, gnome-software-plugin-flatpak, flatpak, gnome-calendar, gnome-calculator, nemo-fileroller, papers, pluma, gthumb
+Description: Integração do desktop e canal oficial de atualizações do IndraOS
+ Inclui a identidade visual, os padrões de aplicativos e a configuração do APT.

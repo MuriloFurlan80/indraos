@@ -1,0 +1,21 @@
+---
+componentName:   debian
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName:         IndraOS
+    shortProductName:    IndraOS
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       IndraOS 1.0
+    shortVersionedName:  IndraOS 1.0
+    bootloaderEntryName: IndraOS
+images:
+    productLogo:         "/usr/share/pixmaps/IndraOS/icone-menu.png"
+    productIcon:         "/usr/share/pixmaps/IndraOS/icone-menu.png"
+    productWelcome:      "/usr/share/pixmaps/IndraOS/icone-menu.png"

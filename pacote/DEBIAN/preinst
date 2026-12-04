@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    install|upgrade)
+        dpkg-divert --package indraos-sistema --add --rename --divert /etc/skel/.face.debian /etc/skel/.face
+        ;;
+esac
