@@ -96,7 +96,7 @@ def set_login(selected, dm, user, autologin):
     else:
         write('/etc/sddm.conf.d/99-z-indraos.conf',
               f'[Theme]\nCurrent=breeze\n[Users]\nRememberLastUser=true\nRememberLastSession=true\n[Autologin]\nUser={user.pw_name if autologin else ""}\nSession={session.name}\n')
-        update_ini('/usr/share/sddm/themes/breeze/theme.conf.user','General',{'background':WALL,'type':'image','showlogo':'hidden'})
+        update_ini('/usr/share/sddm/themes/breeze/theme.conf.user','General',{'background':WALL,'type':'image','showlogo':'shown','logo':ICON})
         state=Path('/var/lib/sddm/state.conf')
         update_ini(state,'Last',{'User':user.pw_name,'Session':str(session)})
         service_user=pwd.getpwnam('sddm')
@@ -104,7 +104,7 @@ def set_login(selected, dm, user, autologin):
     write('/etc/X11/default-display-manager','/usr/sbin/'+dm+'\n')
     run('systemctl','--root=/','enable','--force',dm+'.service')
     account=Path('/var/lib/AccountsService/users')/user.pw_name
-    update_ini(account,'User',{'Session':session.stem,'XSession':session.stem,'Icon':user.pw_dir+'/.face'})
+    update_ini(account,'User',{'Session':session.stem,'XSession':session.stem,'Icon':'/usr/share/indraos/avatar.png'})
     account.chmod(0o600)
     run('runuser','-u',user.pw_name,'--','tee',user.pw_dir+'/.dmrc',
         input=f'[Desktop]\nSession={session.stem}\n',text=True,stdout=subprocess.DEVNULL)

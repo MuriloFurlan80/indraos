@@ -2,3 +2,4 @@
 /etc/flatpak/remotes.d/flathub.flatpakrepo
 /etc/xdg/autostart/indraos-kde-wallpaper.desktop
 /etc/xdg/x-cinnamon-mimeapps.list
+/etc/xdg/ksplashrc

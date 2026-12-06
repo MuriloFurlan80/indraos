@@ -30,3 +30,19 @@ SHA512: 747177c93e3e05132565fc86e20f73e85a79eb09cf7277997b6daeba55515615c88a3b41
 Description: Integração do desktop e canal oficial de atualizações do IndraOS
  Inclui a identidade visual, os padrões de aplicativos e a configuração do APT.
 
+Package: indraos-sistema
+Architecture: all
+Version: 1.0.3
+Priority: optional
+Section: misc
+Maintainer: Projeto IndraOS <murilofurlan80@users.noreply.github.com>
+Depends: apt, ca-certificates, cinnamon, kdeconnect, gnome-software, gnome-software-plugin-flatpak, flatpak, gnome-calendar, gnome-calculator, nemo-fileroller, papers, pluma, gthumb
+Filename: pool/indraos-sistema_1.0.3_all.deb
+Size: 7691976
+MD5sum: 9da6096bc45e3b5b2920e539998a0d38
+SHA1: 468f5f93c8214384f74efaf637344675450823f3
+SHA256: 6f28baaa7e9510794b35aeb4f1881ec6b2ebf15d47733a9b0dee9fd422262372
+SHA512: 265216f3d8cbc2c36769cba03367b10529c2f283edf635133f4269ec30ab91dc146f7a177d38712f9185dfd447006db631e3b8078887680dea20d99e3cf67d74
+Description: Integração do desktop e canal oficial de atualizações do IndraOS
+ Inclui a identidade visual, os padrões de aplicativos e a configuração do APT.
+

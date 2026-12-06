@@ -1,3 +1,16 @@
 #!/bin/sh
 set -eu
 case "$1" in configure|triggered) /usr/lib/indraos/menus ;; esac
+
+# Reconhece a configuração de login gravada pelo instalador até a versão 1.0.2.
+theme=/usr/share/sddm/themes/breeze/theme.conf.user
+if [ "$1" = configure ] && [ -f "$theme" ] && cmp -s "$theme" - <<'OLD_THEME'
+[General]
+background=/usr/share/backgrounds/IndraOS/fundo-kde.png
+type=image
+showlogo=hidden
+
+OLD_THEME
+then
+    sed -i 's|^showlogo=hidden$|showlogo=shown\nlogo=/usr/share/pixmaps/indraos-menu.png|' "$theme"
+fi

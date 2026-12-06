@@ -1,0 +1,6 @@
+{
+    "uuid": "atividades@indraos",
+    "name": "Atividades do IndraOS",
+    "description": "Exibe o símbolo do IndraOS junto ao indicador de espaços de trabalho.",
+    "shell-version": ["48", "49", "50", "51"]
+}

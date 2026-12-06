@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "X-Plasma-APIVersion": "2",
+    "KPlugin": {
+        "Id": "org.indraos.desktop",
+        "Name": "IndraOS",
+        "Description": "Tela de abertura do IndraOS",
+        "Version": "1.0"
+    }
+}

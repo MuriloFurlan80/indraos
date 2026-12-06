@@ -33,3 +33,7 @@ Os menus dos aplicativos Debian aplicam as regras de visibilidade de GNOME e Pla
 O perfil Plasma inclui os painéis de rede, som, energia, monitores, Bluetooth, impressão, tela de login e bloqueio, permissões de Flatpak e firewall. A lista está em `pacote/usr/share/indraos/plasma-packages`. Em instalações anteriores com Plasma, o verificador diário completa esse conjunto uma vez por revisão da lista. O log fica em `journalctl -u indraos-atualizacoes.service`.
 
 Na ISO 1.0.2, a etapa **Rede** abre o painel de Wi-Fi antes da seleção dos ambientes. É possível avançar sem conexão para instalar o Cinnamon. Para recompilar esse módulo, execute `qmake6 rede.pro && make` em `ferramentas/rede-indra/` com os cabeçalhos da versão do Calamares e do Qt da ISO.
+
+## Identidade visual na versão 1.0.3
+
+O pacote distribui o papel de parede do IndraOS para os modos claro e escuro do GNOME, o ícone do lançador no tema de ícones e a foto padrão da conta para os oito ambientes do instalador. A integração com AccountsService conserva fotos pessoais. No GNOME Shell, a extensão **Atividades do IndraOS** acrescenta o dragão ao botão Atividades e pode ser desativada em Extensões. O Plasma inclui uma tela de abertura própria. A tela de login Breeze usa a arte da distribuição quando mantém a configuração criada pelo instalador. Os demais ambientes usam seus próprios painéis e menus.

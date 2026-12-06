@@ -2,5 +2,5 @@
 Type=Application
 Name=Aparência do IndraOS
 Exec=/usr/local/lib/indraos-desktop/first-login.py
-OnlyShowIn=KDE;XFCE;LXQt;LXDE;
+OnlyShowIn=X-Cinnamon;GNOME;GNOME-Flashback;KDE;XFCE;MATE;LXQt;LXDE;
 NoDisplay=true
